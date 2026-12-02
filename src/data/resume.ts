@@ -10,7 +10,7 @@ export const profile = {
   fullName: "Venu Gopal Pagadala",
   title: "Senior Full Stack Engineer",
   tagline:
-    "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot and Node.js services behind them. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
+    "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot, Go and Node.js services behind them. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
   currentRole: "Sr. Frontend Engineer (Full Stack)",
   currentCompany: "HD Supply / Home Depot",
   yearsExperience: "5+",
@@ -22,7 +22,7 @@ export const profile = {
 
 export const summary: string[] = [
   "Full stack engineer with 5+ years building enterprise web applications for teams at HD Supply and AT&T.",
-  "Owns features end to end: UI from Figma, REST APIs and microservices, PostgreSQL data access, analytics, tests and production release.",
+  "Owns features end to end: UI from Figma, REST APIs and microservices in Java and Go, PostgreSQL data access, analytics, tests and production release.",
   "Strong in production support: Splunk traces, root-cause analyses and hotfix backports across live release branches.",
   "Hands-on with Core Web Vitals, layout-shift fixes, page-cache strategy and Redis caching for high-traffic commerce pages.",
   "Active promoter of AI in development: helped build Claude-based agentic workflows that let developers review code and raise pull requests locally.",
@@ -81,7 +81,7 @@ export const experience: Role[] = [
     end: "Present",
     current: true,
     summary:
-      "Building the HD Supply e-commerce storefront on a headless Next.js and Optimizely CMS platform, plus the Java services behind it.",
+      "Building the HD Supply e-commerce storefront on a headless Next.js and Optimizely CMS platform, plus the Java and Go services behind it.",
     metrics: [
       { value: "12%", label: "homepage add-to-cart lift" },
       { value: "<150ms", label: "API response times" },
@@ -91,6 +91,7 @@ export const experience: Role[] = [
       "Built the homepage recommendation experience on the new recommendations service (Buy It Again carousels, CMS fallbacks, skeleton lazy loading), contributing to a 12% lift in homepage add-to-cart rate.",
       "Moved the storefront homepage from legacy WCS to headless Next.js and Optimizely CMS 12, with CMS-driven React components business authors manage without code releases.",
       "Developed Java Spring Boot REST microservices for recommendations, account and order history, with PostgreSQL queries and Redis caching that keep responses under 150ms.",
+      "Built Go REST microservices as part of migrating the legacy WebSphere Commerce backend, exposing account and order data to the Next.js storefront.",
     ],
     groups: [
       {
@@ -130,6 +131,7 @@ export const experience: Role[] = [
       "Optimizely CMS 12",
       "Java",
       "Spring Boot",
+      "Go",
       "PostgreSQL",
       "Redis",
       "Splunk",
@@ -283,6 +285,7 @@ export const skills: SkillGroup[] = [
     items: [
       "Java",
       "Spring Boot",
+      "Go (Golang)",
       "Node.js",
       "Express",
       "RESTful APIs",
@@ -381,7 +384,7 @@ export const featuredWork = {
       ],
     },
   ] as FeaturedArea[],
-  stack: ["Next.js", "React", "Optimizely CMS 12", "Spring Boot", "Redis", "Splunk"],
+  stack: ["Next.js", "React", "Optimizely CMS 12", "Spring Boot", "Go", "Redis", "Splunk"],
 };
 
 export const education = [
