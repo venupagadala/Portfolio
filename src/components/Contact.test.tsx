@@ -13,7 +13,7 @@ const sendButton = () => screen.getByRole("button", { name: /send message/i });
 
 const fillRequired = () => {
   type(/your name/i, "Venu Pagadala");
-  type(/^email$/i, "venupagadala.ui@gmail.com");
+  type(/^email$/i, "venupagadala18@gmail.com");
   type(/message/i, "Hello there");
 };
 
@@ -34,7 +34,7 @@ describe("Contact form", () => {
     type(/^email$/i, "venu@");
     expect(screen.getByText("To send, add a valid email.")).toBeInTheDocument();
 
-    type(/^email$/i, "venupagadala.ui@gmail.com");
+    type(/^email$/i, "venupagadala18@gmail.com");
     expect(sendButton()).toBeEnabled();
     expect(screen.queryByText(/to send, add/i)).not.toBeInTheDocument();
   });
