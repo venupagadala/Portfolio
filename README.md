@@ -1,102 +1,35 @@
-# 🌟 Portfolio Website
-
-
-Welcome to my professional portfolio website! This responsive web application showcases my skills, projects, and professional journey as a Senior Frontend Enginner.
-
-## ✨ Features
-
-- **Modern UI/UX**: Clean, responsive design with smooth animations
-- **Project Showcase**: Interactive display of my work with detailed case studies
-- **Contact Form**: Integrated backend service for message handling
-- **Performance Optimized**: Fast loading times and smooth interactions
-- **SEO Friendly**: Properly structured for search engine visibility
-
-## 📁 Project Structure
-
-```
-Portfolio/
-├── public/                  # Static assets and HTML template
-├── src/                     # Main application source
-│   ├── assets/              # Images, fonts, and global styles
-│   ├── components/          # Reusable React components
-│   ├── pages/               # Page-level components
-│   ├── data/                # Project data and constants
-│   └── App.js               # Main application component
-├── .github/                 # GitHub configuration
-│   └── workflows/           # CI/CD workflows
-├── package.json             # Project dependencies and scripts
-└── README.md                # Project documentation
-```
-
-## 🛠️ Tech Stack
-
-### Frontend
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer%20Motion-black?style=for-the-badge&logo=framer&logoColor=blue)
-
-### Backend (Contact Form)
-![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)
-![Nodemailer](https://img.shields.io/badge/Nodemailer-339933?style=for-the-badge&logo=nodemailer&logoColor=white)
-
-### Deployment
-![GitHub Pages](https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&logo=github&logoColor=white)
-![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
-
-## 🚀 Installation & Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/venupagadala/Portfolio.git
-   cd Portfolio
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-   - Create a `.env` file in the root directory
-   - Add your email service credentials:
-     ```
-     EMAIL_SERVICE=your_email_service
-     EMAIL_USERNAME=your_email
-     EMAIL_PASSWORD=your_password
-     EMAIL_TO=recipient_email
-     ```
-
-4. **Run the development server**
-   ```bash
-   npm start
-   ```
-
-## 📦 Deployment
-
-The frontend is deployed on GitHub Pages, while the backend contact form service is hosted separately (currently on Vercel).
-
-To deploy:
-```bash
-npm run deploy
-```
-
-## 📬 Contact Form Backend
-
-The contact form uses a Node.js/Express backend with Nodemailer to handle message delivery. The service:
-- Validates form inputs
-- Protects against spam
-- Sends emails with proper formatting
-- Provides success/error feedback
-
-
-
-## 🙏 Acknowledgments
-
-- Inspired by modern developer portfolios
-- Special thanks to open source contributors
-- Icons from [React Icons](https://react-icons.github.io/react-icons/)
-```
-
 # Portfolio
+
+Source for my personal site, **[venupagadala.github.io/Portfolio](https://venupagadala.github.io/Portfolio/)**.
+
+I'm Venu Pagadala, a senior AI full stack engineer (frontend focused) working on the HD Supply / Home Depot storefront: React and Next.js up front, Go services behind it, and LLM features including RAG-backed content recommendations.
+
+## Stack
+
+- **React 18 + TypeScript**, bootstrapped with Create React App
+- **Sass** for styling, with light and dark themes that follow the system setting
+- **libphonenumber-js** for phone validation in the contact form
+- **Jest + React Testing Library** for component tests
+- **GitHub Pages** for hosting, deployed with `gh-pages`
+
+The contact form posts to a small Node.js/Express service ([Portfolio-backend](https://github.com/venupagadala/Portfolio-backend)) hosted on Render, which sends mail through the Resend API.
+
+## Layout
+
+```
+public/          index.html (meta and Open Graph tags), og-image.png, sitemap.xml
+src/data/        resume.ts: every piece of content on the site lives here
+src/components/  one component per section (hero, experience, work, skills, contact)
+src/assets/      styles, logos and images
+```
+
+To update content, edit `src/data/resume.ts`. Components only render what is there.
+
+## Run it
+
+```bash
+npm install
+npm start          # dev server on http://localhost:3000
+npm test           # component tests
+npm run deploy     # build and publish to GitHub Pages
+```
