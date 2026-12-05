@@ -8,9 +8,9 @@ import essilorLogo from "../assets/logos/essilor.png";
 export const profile = {
   name: "Venu Pagadala",
   fullName: "Venu Gopal Pagadala",
-  title: "Senior Full Stack Engineer",
+  title: "Senior AI Full Stack Engineer",
   tagline:
-    "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot, Go and Node.js services behind them. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
+    "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot, Go and Node.js services behind them, and lately bringing LLMs into the product: AI features in the UI and RAG-backed content recommendations. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior AI full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
   currentRole: "Sr. Frontend Engineer (Full Stack)",
   currentCompany: "HD Supply / Home Depot",
   yearsExperience: "5+",
@@ -25,6 +25,7 @@ export const summary: string[] = [
   "Owns features end to end: UI from Figma, REST APIs and microservices in Java and Go, PostgreSQL data access, analytics, tests and production release.",
   "Strong in production support: Splunk traces, root-cause analyses and hotfix backports across live release branches.",
   "Hands-on with Core Web Vitals, layout-shift fixes, page-cache strategy and Redis caching for high-traffic commerce pages.",
+  "Brings LLMs into the product: AI features in the React and Next.js front end, and retrieval-augmented (RAG) content recommendations.",
   "Active promoter of AI in development: helped build Claude-based agentic workflows that let developers review code and raise pull requests locally.",
 ];
 
@@ -117,8 +118,10 @@ export const experience: Role[] = [
         ],
       },
       {
-        title: "AI-assisted SDLC & team",
+        title: "AI, LLMs & team",
         items: [
+          "Integrated LLM features into the Next.js storefront, streaming model responses into React components with loading, fallback and error states.",
+          "Worked on LLM-powered content recommendations, using retrieval-augmented generation (RAG) over product and CMS content so the homepage suggests relevant content.",
           "Worked with our architect on a Claude-based AI-assisted SDLC, writing reusable skills that let developers run code reviews and raise pull requests from their local setup, and helped the team adopt it.",
           "Wrote Jest and React Testing Library tests for components and hooks, and reviewed teammates' pull requests during sprint delivery.",
         ],
@@ -337,7 +340,7 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    title: "CMS, Commerce & AI Tools",
+    title: "CMS, Commerce, AI & LLMs",
     icon: "ai",
     items: [
       "Optimizely CMS 12",
@@ -347,6 +350,8 @@ export const skills: SkillGroup[] = [
       "Git",
       "GitHub Copilot",
       "Claude agentic workflows",
+      "LLM integration",
+      "RAG",
     ],
   },
 ];
