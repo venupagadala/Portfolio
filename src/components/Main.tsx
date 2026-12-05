@@ -17,7 +17,7 @@ function Main() {
         <p className="hero__hello">Hello, I'm</p>
         <h1 id="hero-name">{profile.name}</h1>
         <p className="hero__title">
-          {profile.title} <span>·</span> currently {profile.currentRole} at {profile.currentCompany}
+          {profile.title} <span>·</span> currently at {profile.currentCompany}
         </p>
         <p className="hero__summary">{profile.tagline}</p>
 

@@ -11,7 +11,7 @@ export const profile = {
   title: "Senior AI Full Stack Engineer",
   tagline:
     "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot, Go and Node.js services behind them, and lately bringing LLMs into the product: AI features in the UI and RAG-backed content recommendations. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior AI full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
-  currentRole: "Sr. Frontend Engineer (Full Stack)",
+  currentRole: "Senior Full Stack Engineer",
   currentCompany: "HD Supply / Home Depot",
   yearsExperience: "5+",
   email: "venupagadala.ui@gmail.com",
@@ -76,7 +76,7 @@ export const experience: Role[] = [
     sector: "B2B e-commerce · Facilities maintenance",
     logo: hdSupplyLogo,
     brand: { fill: "#FFC907", ink: "#000000", light: "#000000", dark: "#FFC907" },
-    role: "Sr. Frontend Engineer (Full Stack)",
+    role: "Senior Full Stack Engineer",
     location: "USA",
     start: "Aug 2025",
     end: "Present",
@@ -140,6 +140,8 @@ export const experience: Role[] = [
       "Splunk",
       "Adobe Analytics",
       "SAP",
+      "LLMs",
+      "RAG",
       "Claude",
     ],
     liveSite: {
@@ -419,15 +421,5 @@ export const awards = [
     title: "GitHub Copilot Certified Developer",
     date: "",
     detail: "AI-assisted code generation and pair programming.",
-  },
-  {
-    title: "Next.js & React Performance Mastery",
-    date: "",
-    detail: "Core Web Vitals, code splitting, and SSR/SSG.",
-  },
-  {
-    title: "TypeScript Advanced Patterns",
-    date: "",
-    detail: "Discriminated unions, generics and type narrowing for enterprise apps.",
   },
 ];
