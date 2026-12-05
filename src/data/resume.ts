@@ -14,7 +14,7 @@ export const profile = {
   currentRole: "Senior Full Stack Engineer",
   currentCompany: "HD Supply / Home Depot",
   yearsExperience: "5+",
-  email: "venupagadala.ui@gmail.com",
+  email: "venupagadala18@gmail.com",
   linkedin: "https://www.linkedin.com/in/venu-pagadala-77ab3a251/",
   github: "https://github.com/venupagadala",
   githubUser: "venupagadala",
