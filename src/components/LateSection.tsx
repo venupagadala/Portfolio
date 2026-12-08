@@ -25,16 +25,21 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
   const [Section, setSection] = useState<ComponentType | null>(null);
   const [failures, setFailures] = useState(0);
   const [retrying, setRetrying] = useState(false);
+  // Set only when a retry fails; emptied when the next retry starts.
+  const [retryFailed, setRetryFailed] = useState(false);
   const focusOnLoad = useRef(false);
 
-  const attempt = () =>
+  const attempt = (isRetry: boolean) =>
     load().then(
       (loaded) => setSection(() => loaded.default),
-      () => setFailures((count) => count + 1)
+      () => {
+        setFailures((count) => count + 1);
+        if (isRetry) setRetryFailed(true);
+      }
     );
 
   useEffect(() => {
-    attempt();
+    attempt(false);
     // Load once, when the section mounts.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -48,12 +53,34 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
   const retry = () => {
     if (retrying) return;
     setRetrying(true);
+    setRetryFailed(false);
     focusOnLoad.current = true;
-    attempt().then(() => setRetrying(false));
+    attempt(true).then(() => setRetrying(false));
   };
 
-  if (Section) return <>{frame(<Section />)}</>;
-  if (!failures) return <div className="section" aria-busy="true" />;
+  const stillFailed = `${subject} still didn't load. Try again in a moment, or email me at ${profile.email}.`;
+  // One polite live region, always in the page and empty at load. It is emptied when a retry
+  // starts and given the message when that retry fails, so every failed retry is announced.
+  const status = (
+    <p role="status" className="late-section__status">
+      {retryFailed ? stillFailed : ""}
+    </p>
+  );
+
+  if (Section)
+    return (
+      <>
+        {frame(<Section />)}
+        {status}
+      </>
+    );
+  if (!failures)
+    return (
+      <>
+        <div className="section" aria-busy="true" />
+        {status}
+      </>
+    );
 
   return (
     <>
@@ -64,9 +91,7 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
             <h2 id={`${id}-title`}>{title}</h2>
           </header>
           <div className="notice notice--failure">
-            {/* Keyed on the failure count: each failed attempt mounts a fresh live region, so it is
-                announced again. The message stays in place while a retry runs. */}
-            <p role="status" key={failures}>
+            <p>
               {failures > 1
                 ? `${subject} still didn't load. Try again in a moment, or email me at `
                 : `${subject} didn't load. Check your connection and try again, or email me at `}
@@ -84,6 +109,7 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
           </div>
         </section>
       )}
+      {status}
     </>
   );
 }

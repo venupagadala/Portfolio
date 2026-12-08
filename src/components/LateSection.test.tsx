@@ -88,29 +88,33 @@ describe("a late section", () => {
     render(section(load));
     await screen.findByRole("region", { name: "Projects" });
     userEvent.click(retryButton());
-    expect(await screen.findByText(/Projects still didn't load\. Try again in a moment/)).toBeInTheDocument();
+    expect(await screen.findAllByText(/Projects still didn't load\. Try again in a moment/)).toHaveLength(2);
     expect(retryButton()).toHaveFocus();
     expect(retryButton()).toHaveTextContent("Try again");
-    expect(screen.getByRole("status")).toHaveTextContent(`or email me at ${profile.email}.`);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(`still didn't load. Try again in a moment, or email me at ${profile.email}.`));
     userEvent.click(retryButton());
     await waitFor(() => expect(load).toHaveBeenCalledTimes(3));
   });
 
-  test("every failed retry changes the status text, so each outcome is announced", async () => {
+  test("the status element is empty at load and after the first failure, and gets the text after each failed retry", async () => {
     const rejections: Array<(error: Error) => void> = [];
     const load = jest
       .fn()
       .mockRejectedValueOnce(new Error("offline"))
       .mockImplementation(() => new Promise((_, reject) => rejections.push(reject)));
     render(section(load));
+    const status = screen.getByRole("status");
+    expect(status).toBeEmptyDOMElement();
     await screen.findByRole("region", { name: "Projects" });
+    expect(screen.getByRole("status")).toBe(status);
+    expect(status).toBeEmptyDOMElement();
     for (let attempt = 1; attempt <= 3; attempt++) {
       userEvent.click(retryButton());
       await waitFor(() => expect(retryButton()).toHaveTextContent("Trying again…"));
-      const before = screen.getByRole("status");
+      expect(status).toBeEmptyDOMElement();
       rejections[attempt - 1](new Error("offline"));
-      await waitFor(() => expect(screen.getByRole("status")).not.toBe(before));
-      expect(screen.getByRole("status")).toHaveTextContent(/still didn't load/);
+      await waitFor(() => expect(status).toHaveTextContent(`Projects still didn't load. Try again in a moment, or email me at ${profile.email}.`));
+      expect(screen.getByRole("status")).toBe(status);
     }
     expect(load).toHaveBeenCalledTimes(4);
   });
@@ -125,8 +129,8 @@ describe("a late section", () => {
     await screen.findByRole("region", { name: "Projects" });
     userEvent.click(retryButton());
     await waitFor(() => expect(retryButton()).toHaveTextContent("Trying again…"));
-    expect(screen.getByRole("status")).toHaveTextContent("Projects didn't load.");
-    expect(screen.getByRole("status")).not.toHaveTextContent("Trying again");
+    expect(screen.getByText(/Projects didn't load\./)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
     expect(screen.getByRole("link", { name: profile.email })).toBeInTheDocument();
     userEvent.click(retryButton());
     expect(load).toHaveBeenCalledTimes(2);
