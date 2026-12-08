@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { experience, impactMetrics, Role } from "../data/resume";
+import { sectionLinkClick } from "../sectionNavigation";
 import "../assets/styles/Experience.scss";
 import "../assets/styles/ExperienceBrands.scss";
 
@@ -201,14 +202,6 @@ function RoleCard({ role }: { role: Role }) {
 }
 
 function Experience() {
-  const jumpTo = (id: string) => (e: React.MouseEvent) => {
-    const el = document.getElementById(id);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <section id="experience" className="section experience" aria-labelledby="experience-title">
       <header className="section-head">
@@ -225,7 +218,7 @@ function Experience() {
           <a
             key={r.id}
             href={`#xp-${r.id}`}
-            onClick={jumpTo(`xp-${r.id}`)}
+            onClick={sectionLinkClick(`xp-${r.id}`)}
             className={`xp-index__item xp-index__item--${r.id}`}
             style={{ "--brand-fill": r.brand.fill } as React.CSSProperties}
           >

@@ -9,6 +9,7 @@ import {
   Footer,
 } from "./components";
 import { MeadowEdge, Sprig } from "./components/Scenery";
+import { skipToMain, useHashNavigation } from "./sectionNavigation";
 import "./index.scss";
 
 // Below-the-fold sections that pull in extra dependencies load on demand.
@@ -44,13 +45,15 @@ function App() {
       ?.setAttribute("content", mode === "dark" ? "#18211c" : "#f6f1e6");
   }, [mode]);
 
+  useHashNavigation();
+
   return (
     <div className={`main-container ${mode === "dark" ? "dark-mode" : "light-mode"}`}>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={skipToMain}>
         Skip to content
       </a>
       <Navigation parentToChild={{ mode }} modeChange={handleModeChange} />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Main />
         <Experience />
         <Sprig />

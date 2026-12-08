@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { CloseIcon, DarkModeIcon, LightModeIcon, MenuIcon } from "./Icons";
+import { HEADING_AT_TOP, sectionLinkClick } from "../sectionNavigation";
 import "../assets/styles/Navigation.scss";
 
 const navItems: [label: string, id: string][] = [
@@ -21,28 +22,28 @@ function Navigation({ parentToChild, modeChange }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
 
-  // Highlight the section currently in view.
+  // Mark the last section whose heading has reached the top of the viewport.
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    // Lazy sections mount later, so re-scan once after load.
-    const observeAll = () =>
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "";
       navItems.forEach(([, id]) => {
-        const el = document.getElementById(id);
-        if (el) observer.observe(el);
+        const heading = document.getElementById(id)?.querySelector("h2");
+        if (heading && heading.getBoundingClientRect().top <= HEADING_AT_TOP) current = id;
       });
-    observeAll();
-    const t = setTimeout(observeAll, 1500);
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      clearTimeout(t);
-      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
@@ -54,19 +55,12 @@ function Navigation({ parentToChild, modeChange }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const go = (id: string) => (e: React.MouseEvent) => {
-    const el = document.getElementById(id);
-    setOpen(false);
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const closeMenu = () => setOpen(false);
 
   return (
     <header className={`site-nav${open ? " is-open" : ""}`}>
       <nav className="site-nav__bar" aria-label="Main">
-        <a className="site-nav__brand" href="#about" onClick={go("about")}>
+        <a className="site-nav__brand" href="#about" onClick={sectionLinkClick("about", closeMenu)}>
           Venu Pagadala
         </a>
 
@@ -75,7 +69,7 @@ function Navigation({ parentToChild, modeChange }: Props) {
             <li key={id}>
               <a
                 href={`#${id}`}
-                onClick={go(id)}
+                onClick={sectionLinkClick(id, closeMenu)}
                 aria-current={active === id ? "location" : undefined}
                 className={active === id ? "is-active" : undefined}
               >
