@@ -1,27 +1,27 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.d1d1794c.css",
-    "main.js": "/Portfolio/static/js/main.5fe7eb8f.js",
+    "main.css": "/Portfolio/static/css/main.0ba3ccca.css",
+    "main.js": "/Portfolio/static/js/main.2402f460.js",
     "static/css/3.3a365bfe.chunk.css": "/Portfolio/static/css/3.3a365bfe.chunk.css",
     "static/js/3.832de87d.chunk.js": "/Portfolio/static/js/3.832de87d.chunk.js",
-    "static/css/838.d3bd9d04.chunk.css": "/Portfolio/static/css/838.d3bd9d04.chunk.css",
-    "static/js/838.6af3be8c.chunk.js": "/Portfolio/static/js/838.6af3be8c.chunk.js",
+    "static/css/838.7fac07ff.chunk.css": "/Portfolio/static/css/838.7fac07ff.chunk.css",
+    "static/js/838.7937eed5.chunk.js": "/Portfolio/static/js/838.7937eed5.chunk.js",
     "static/js/453.180c2776.chunk.js": "/Portfolio/static/js/453.180c2776.chunk.js",
     "static/js/839.23601e05.chunk.js": "/Portfolio/static/js/839.23601e05.chunk.js",
     "static/media/hd-supply.svg": "/Portfolio/static/media/hd-supply.34fab69e7bea1c0dc249851b92ac35b7.svg",
     "static/media/att.svg": "/Portfolio/static/media/att.c3a65bb337af8218ef5c0fe7f73f215d.svg",
     "index.html": "/Portfolio/index.html",
-    "main.d1d1794c.css.map": "/Portfolio/static/css/main.d1d1794c.css.map",
-    "main.5fe7eb8f.js.map": "/Portfolio/static/js/main.5fe7eb8f.js.map",
+    "main.0ba3ccca.css.map": "/Portfolio/static/css/main.0ba3ccca.css.map",
+    "main.2402f460.js.map": "/Portfolio/static/js/main.2402f460.js.map",
     "3.3a365bfe.chunk.css.map": "/Portfolio/static/css/3.3a365bfe.chunk.css.map",
     "3.832de87d.chunk.js.map": "/Portfolio/static/js/3.832de87d.chunk.js.map",
-    "838.d3bd9d04.chunk.css.map": "/Portfolio/static/css/838.d3bd9d04.chunk.css.map",
-    "838.6af3be8c.chunk.js.map": "/Portfolio/static/js/838.6af3be8c.chunk.js.map",
+    "838.7fac07ff.chunk.css.map": "/Portfolio/static/css/838.7fac07ff.chunk.css.map",
+    "838.7937eed5.chunk.js.map": "/Portfolio/static/js/838.7937eed5.chunk.js.map",
     "453.180c2776.chunk.js.map": "/Portfolio/static/js/453.180c2776.chunk.js.map",
     "839.23601e05.chunk.js.map": "/Portfolio/static/js/839.23601e05.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d1d1794c.css",
-    "static/js/main.5fe7eb8f.js"
+    "static/css/main.0ba3ccca.css",
+    "static/js/main.2402f460.js"
   ]
 }
