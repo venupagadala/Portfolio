@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "own",
+  "mainBranch": "main",
+  "remotes": {
+    "origin": "https://github.com/venupagadala/Portfolio.git"
+  },
+  "verify": "CI=true npm test -- --watchAll=false && npm run build",
+  "autonomy": "L2",
+  "attribution": true,
+  "require": [
+    "qa",
+    "ux"
+  ]
+}
