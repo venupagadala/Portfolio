@@ -1,7 +1,5 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./contact.scss";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { profile } from "../data/resume";
 import { Mailbox } from "./Scenery";
 import {
@@ -32,6 +30,13 @@ const COUNTRIES = getCountries()
 const parsePhone = (value: string, cc: CountryCode) => parsePhoneNumberFromString(value, cc);
 
 const API_BASE = "https://portfolio-backend-1wl9.onrender.com";
+const MESSAGE_LIMIT = 5000;
+const MESSAGE_COUNT_FROM = 4500;
+const SEND_TIMEOUT_MS = 45000;
+// After this long the backend is probably waking from its free-tier sleep.
+const SLOW_SEND_MS = 5000;
+
+type Notice = "success" | "failure";
 
 function Contact() {
   // The backend sleeps on Render's free plan. Wake it as soon as this section
@@ -58,6 +63,15 @@ function Contact() {
   });
 
   const [sending, setSending] = useState(false);
+  const [slowSend, setSlowSend] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const noticeRef = useRef<HTMLDivElement>(null);
+  const sendRef = useRef<HTMLButtonElement>(null);
+
+  // Move focus to a notice as it appears, so keyboard and screen reader users land on it.
+  useEffect(() => {
+    if (notice) noticeRef.current?.focus();
+  }, [notice]);
 
   const [touched, setTouched] = useState({
     name: false,
@@ -91,6 +105,7 @@ function Contact() {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setNotice((current) => (current === "success" ? null : current));
 
     // Errors appear on blur, not while typing. While typing we only clear an
     // existing error once the field becomes valid.
@@ -120,6 +135,7 @@ function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
 
     // Validate all fields before submission
     const newErrors = {
@@ -147,9 +163,11 @@ function Contact() {
     }
 
     setSending(true);
+    setNotice(null);
     // The backend sleeps on its free tier, so allow a slow cold start.
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+    const slowTimer = setTimeout(() => setSlowSend(true), SLOW_SEND_MS);
     try {
       const res = await fetch(`${API_BASE}/send`, {
         method: "POST",
@@ -162,17 +180,39 @@ function Contact() {
         signal: controller.signal,
       });
       if (!res.ok) throw new Error(`Send failed with status ${res.status}`);
-      toast.success("Thanks! Your message is on its way.");
+      setNotice("success");
       setFormData({ name: "", email: "", phone: "", message: "" });
       setTouched({ name: false, email: false, phone: false, message: false });
     } catch (error) {
       console.error("Email send error:", error);
-      toast.error(`Couldn't send right now. Please email me at ${profile.email}.`);
+      setNotice("failure");
     } finally {
       clearTimeout(timer);
+      clearTimeout(slowTimer);
+      setSlowSend(false);
       setSending(false);
     }
   };
+
+  const dismissNotice = () => {
+    // After a success the form is empty and Send is disabled, so go to the first field.
+    if (notice === "success") document.getElementById("contact-name")?.focus();
+    else sendRef.current?.focus();
+    setNotice(null);
+  };
+
+  const messageLength = formData.message.length;
+  const messageAtLimit = messageLength >= MESSAGE_LIMIT;
+  const messageHint = messageAtLimit ? (
+    <>
+      You've reached the {MESSAGE_LIMIT.toLocaleString("en-US")}-character limit. For a longer
+      note, <a href={`mailto:${profile.email}`}>email me</a>.
+    </>
+  ) : messageLength >= MESSAGE_COUNT_FROM ? (
+    `${messageLength.toLocaleString("en-US")} of ${MESSAGE_LIMIT.toLocaleString("en-US")} characters`
+  ) : (
+    `Up to ${MESSAGE_LIMIT.toLocaleString("en-US")} characters.`
+  );
 
   // Send is enabled only when every required field is valid (and the
   // optional phone, if entered, is valid too).
@@ -269,18 +309,18 @@ function Contact() {
                 }
               >
                 {field === "name"
-                  ? "Your Name"
+                  ? "Name"
                   : field === "email"
                   ? "Email"
                   : "Phone (optional)"}
               </label>
 
-              {touched[field as keyof typeof touched] &&
-                errors[field as keyof typeof errors] && (
-                  <span className="error-text" id={`contact-${field}-error`}>
-                    {errors[field as keyof typeof errors]}
-                  </span>
-                )}
+              <span className="error-slot" id={`contact-${field}-error`} aria-live="polite">
+                {touched[field as keyof typeof touched] &&
+                  errors[field as keyof typeof errors] && (
+                    <span className="error-text">{errors[field as keyof typeof errors]}</span>
+                  )}
+              </span>
             </div>
           ))}
         </div>
@@ -294,25 +334,60 @@ function Contact() {
             onBlur={handleBlur}
             className={errors.message ? "error" : ""}
             aria-invalid={Boolean(touched.message && errors.message)}
-            aria-describedby="contact-message-error"
+            aria-describedby="contact-message-error contact-message-hint"
+            maxLength={MESSAGE_LIMIT}
             rows={6}
             required
           />
           <label htmlFor="contact-message" className={formData.message ? "active" : ""}>
             Message
           </label>
-          {touched.message && errors.message && (
-            <span className="error-text" id="contact-message-error">
-              {errors.message}
-            </span>
-          )}
+          <span className="error-slot" id="contact-message-error" aria-live="polite">
+            {touched.message && errors.message && (
+              <span className="error-text">{errors.message}</span>
+            )}
+          </span>
+          <span className="form-hint message-hint" id="contact-message-hint">
+            {messageHint}
+          </span>
+          <span className="visually-hidden" role="status">
+            {messageAtLimit && `You've reached the ${MESSAGE_LIMIT.toLocaleString("en-US")}-character limit.`}
+          </span>
+        </div>
+
+        <div className="form-notices">
+          <div role="status">
+            {notice === "success" && (
+              <div className="notice notice--success" tabIndex={-1} ref={noticeRef}>
+                <p>Thanks! Your message is on its way.</p>
+                <button type="button" className="notice__dismiss" onClick={dismissNotice} aria-label="Dismiss message">
+                  Dismiss
+                </button>
+              </div>
+            )}
+          </div>
+          <div role="alert">
+            {notice === "failure" && (
+              <div className="notice notice--failure" tabIndex={-1} ref={noticeRef}>
+                <p>
+                  Your message didn't send. Your note is still in the form, so you can try again,
+                  or email me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                </p>
+                <button type="button" className="notice__dismiss" onClick={dismissNotice} aria-label="Dismiss message">
+                  Dismiss
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="form-actions">
           <button
             className="submit-btn"
             type="submit"
-            disabled={!canSend || sending}
+            ref={sendRef}
+            disabled={!canSend}
+            aria-disabled={sending}
             aria-busy={sending}
             aria-describedby={canSend ? undefined : "contact-send-hint"}
           >
@@ -323,17 +398,13 @@ function Contact() {
               {sendHint}
             </span>
           )}
+          <span className="form-hint form-hint--wait" role="status">
+            {slowSend && "The server is waking up, so this can take up to a minute. Please keep this page open."}
+          </span>
         </div>
       </form>
       <Mailbox />
       </div>
-
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar
-        pauseOnHover
-      />
     </section>
   );
 }
