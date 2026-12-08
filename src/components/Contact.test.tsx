@@ -229,7 +229,10 @@ describe("Contact form", () => {
       render(<Contact />);
       fillRequired();
       fireEvent.click(sendButton());
-      await screen.findByText("Thanks! Your message is on its way.");
+      const notice = await screen.findByText("Thanks! Your message is on its way.");
+      // Wait for the notice's own focus effect to land first, or it can run after the
+      // line below and pull focus back off the field.
+      await waitFor(() => expect(notice.parentElement).toHaveFocus());
       field(/^name$/i).focus();
       type(/^name$/i, "Venu P");
       expect(screen.queryByText("Thanks! Your message is on its way.")).not.toBeInTheDocument();
