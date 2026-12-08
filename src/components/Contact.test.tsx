@@ -278,6 +278,26 @@ describe("Contact form", () => {
       await screen.findByText("Thanks! Your message is on its way.");
       expect(screen.queryByText(/didn't send/i)).not.toBeInTheDocument();
     });
+
+    test("sending again after a failure, without Dismiss, clears the old alert and focuses the new one", async () => {
+      jest.spyOn(console, "error").mockImplementation(() => {});
+      global.fetch = jest.fn().mockRejectedValue(new TypeError("Failed to fetch")) as unknown as typeof fetch;
+      render(<Contact />);
+      fillRequired();
+      fireEvent.click(sendButton());
+      await failureNotice();
+
+      let rejectSecond: (e: unknown) => void = () => {};
+      global.fetch = jest.fn().mockImplementation(
+        () => new Promise((_, reject) => { rejectSecond = reject; })
+      ) as unknown as typeof fetch;
+      fireEvent.click(sendButton());
+      expect(screen.queryByText(/your message didn't send/i)).not.toBeInTheDocument();
+
+      rejectSecond(new TypeError("Failed to fetch"));
+      const alert = await failureNotice();
+      await waitFor(() => expect(alert.firstElementChild).toHaveFocus());
+    });
   });
 
   test("no toast container is rendered", () => {
