@@ -65,10 +65,16 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
           </header>
           <div className="notice notice--failure">
             <p role="status">
-              {failures > 1
-                ? `${subject} still didn't load. Try again in a moment, or email me at `
-                : `${subject} didn't load. Check your connection and try again, or email me at `}
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+              {retrying ? (
+                "Trying again…"
+              ) : (
+                <>
+                  {failures > 1
+                    ? `${subject} still didn't load. Try again in a moment, or email me at `
+                    : `${subject} didn't load. Check your connection and try again, or email me at `}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                </>
+              )}
             </p>
             <button
               type="button"

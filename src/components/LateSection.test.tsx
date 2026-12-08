@@ -96,6 +96,23 @@ describe("a late section", () => {
     await waitFor(() => expect(load).toHaveBeenCalledTimes(3));
   });
 
+  test("every failed retry changes the status text, so each outcome is announced", async () => {
+    const rejections: Array<(error: Error) => void> = [];
+    const load = jest
+      .fn()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockImplementation(() => new Promise((_, reject) => rejections.push(reject)));
+    render(section(load));
+    await screen.findByRole("region", { name: "Projects" });
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      userEvent.click(retryButton());
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Trying again…"));
+      rejections[attempt - 1](new Error("offline"));
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/still didn't load/));
+    }
+    expect(load).toHaveBeenCalledTimes(4);
+  });
+
   test("while retrying the button says so and ignores further presses", async () => {
     let finish: (module: { default: React.ComponentType }) => void = () => undefined;
     const load = jest
@@ -106,7 +123,7 @@ describe("a late section", () => {
     await screen.findByRole("region", { name: "Projects" });
     userEvent.click(retryButton());
     await waitFor(() => expect(retryButton()).toHaveTextContent("Trying again…"));
-    expect(screen.getByRole("status")).toHaveTextContent("Projects didn't load.");
+    expect(screen.getByRole("status")).toHaveTextContent("Trying again…");
     userEvent.click(retryButton());
     expect(load).toHaveBeenCalledTimes(2);
     finish({ default: Loaded });
