@@ -151,6 +151,23 @@ describe("opening a link with a hash", () => {
     page.remove();
   });
 
+  test("Back to the bare address cancels a wait still pending for the section", async () => {
+    const page = document.body.appendChild(document.createElement("div"));
+    page.innerHTML = '<div aria-busy="true"></div>';
+    const { unmount } = render(<App />);
+    window.history.pushState(null, "", "#late");
+    showSection("late", false);
+    window.history.pushState(null, "", "/");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    await act(() => new Promise((r) => requestAnimationFrame(() => r(undefined))));
+    page.innerHTML = '<section id="late"><h2>Late</h2></section>';
+    await act(() => new Promise((r) => setTimeout(r, 20)));
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading", { name: "Late" })).not.toHaveFocus();
+    unmount();
+    page.remove();
+  });
+
   test.each(["#nope", "#%", "#"])("leaves the page at the top for %s", async (hash) => {
     const error = jest.spyOn(console, "error").mockImplementation(() => undefined);
     window.history.replaceState(null, "", `/${hash}`);

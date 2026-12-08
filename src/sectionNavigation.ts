@@ -75,7 +75,9 @@ export function useHashNavigation() {
   useEffect(() => {
     const showHash = () => {
       const id = hashId();
+      // Back to the bare address leaves the entry a pending wait belongs to.
       if (id) showSection(id, false);
+      else stopWaiting?.();
     };
     // After popstate the browser runs its own fragment step, which drops focus
     // from a target it cannot focus; wait a frame so ours is the last word.
