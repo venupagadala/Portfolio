@@ -1,4 +1,6 @@
 // Contact as a note on paper: underline-only fields, a single olive button.
+@use "../assets/styles/focus" as *;
+
 .contact-form {
   display: grid;
   gap: 22px;
@@ -7,14 +9,6 @@
   border-radius: 8px;
   background: var(--card);
   box-shadow: 0 1px 0 var(--rule);
-}
-
-// Focus ring for the form: olive, because the site's wheat ring is only 2.48:1 on
-// the light card. Same shape as the global ring in index.scss.
-@mixin form-focus-ring {
-  outline: 2px solid var(--olive);
-  outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .form-row {
@@ -128,65 +122,6 @@
 .form-notices:not(:has(.notice)) {
   // The live regions are always in the page; take back the grid gap they would add.
   margin-top: -22px;
-}
-
-.notice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--olive);
-  border-radius: 6px;
-  background: var(--paper);
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  scroll-margin-top: 72px;
-
-  p {
-    flex: 1 1 220px;
-    margin: 0;
-
-    &::before {
-      content: "✓";
-      margin-right: 8px;
-      font-weight: 700;
-      color: var(--olive);
-    }
-  }
-
-  a:focus-visible {
-    @include form-focus-ring;
-  }
-
-  &--failure {
-    border-left-color: var(--barn);
-
-    p::before {
-      content: "⚠";
-      color: var(--barn);
-    }
-  }
-}
-
-.notice__dismiss {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1.5px solid var(--olive);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--olive);
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:focus-visible {
-    @include form-focus-ring;
-  }
 }
 
 .error-text {

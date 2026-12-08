@@ -19,9 +19,64 @@ const hashId = () => {
   }
 };
 
+/** Put focus on a section's or card's heading, without moving the page. */
+export function focusHeading(target: HTMLElement) {
+  const heading = headingOf(target);
+  if (heading) heading.tabIndex = -1;
+  heading?.focus({ preventScroll: true });
+}
+
 const isLoading = () => document.querySelector('[aria-busy="true"]') !== null;
 
 let stopWaiting: (() => void) | undefined;
+let stopFollowing: (() => void) | undefined;
+
+// How long a smooth scroll may run before nothing is left to interrupt, for
+// browsers that send no "scrollend".
+const SMOOTH_SCROLL_LIMIT_MS = 3000;
+const SCROLL_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+
+const smoothScrollEnded = () =>
+  new Promise<void>((resolve) => {
+    window.addEventListener("scrollend", () => resolve(), { once: true });
+    window.setTimeout(resolve, SMOOTH_SCROLL_LIMIT_MS);
+  });
+
+/**
+ * Stay with a navigation until the page has settled. A smooth scroll ignores the
+ * visitor's own scrolling and carries on to its target, so wheel, touch, keyboard
+ * or scrollbar input stops it (and any wait for a late section) at once. Web fonts
+ * arriving after the scroll push the section down, so once the scroll and the fonts
+ * are done the target is brought back to the top, unless the visitor scrolled by hand.
+ */
+function followNavigation(target: HTMLElement, smooth: boolean) {
+  stopFollowing?.();
+  const interrupt = () => {
+    stopWaiting?.();
+    window.scrollTo(window.scrollX, window.scrollY);
+    stopFollowing?.();
+  };
+  const onKeyDown = (e: KeyboardEvent) => SCROLL_KEYS.includes(e.key) && interrupt();
+  // A press on the scrollbar is a mousedown on the page itself, not on an element in it.
+  const onMouseDown = (e: MouseEvent) => e.target === document.documentElement && interrupt();
+  window.addEventListener("wheel", interrupt, { passive: true });
+  window.addEventListener("touchstart", interrupt, { passive: true });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("mousedown", onMouseDown);
+  stopFollowing = () => {
+    window.removeEventListener("wheel", interrupt);
+    window.removeEventListener("touchstart", interrupt);
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("mousedown", onMouseDown);
+    stopFollowing = undefined;
+  };
+  const mine = stopFollowing;
+  Promise.all([smooth ? smoothScrollEnded() : undefined, document.fonts?.ready]).then(() => {
+    if (stopFollowing !== mine) return;
+    target.scrollIntoView({ behavior: "auto", block: "start" });
+    stopFollowing?.();
+  });
+}
 
 // Lazy sections mount after the first paint: wait until the target exists, or
 // until nothing is loading any more (an unknown hash).
@@ -41,10 +96,10 @@ function whenPresent(id: string, then: (target: HTMLElement) => void) {
 /** Move to a section: scroll it under the bar, then put focus on its heading. */
 export function showSection(id: string, smooth: boolean) {
   whenPresent(id, (target) => {
-    const heading = headingOf(target);
-    if (heading) heading.tabIndex = -1;
-    target.scrollIntoView({ behavior: smooth && !reducedMotion() ? "smooth" : "auto", block: "start" });
-    heading?.focus({ preventScroll: true });
+    const animate = smooth && !reducedMotion();
+    target.scrollIntoView({ behavior: animate ? "smooth" : "auto", block: "start" });
+    followNavigation(target, animate);
+    focusHeading(target);
   });
 }
 
@@ -70,14 +125,28 @@ export function skipToMain(e: React.MouseEvent) {
   main?.focus({ preventScroll: true });
 }
 
+// Back to the bare address: focus returns to where a fresh load starts it, so the
+// next Tab reaches "Skip to content" instead of the control the visitor last used.
+function startAtTopOfPage() {
+  if (document.activeElement === document.body) return;
+  document.body.tabIndex = -1;
+  document.body.focus({ preventScroll: true });
+  document.body.removeAttribute("tabindex");
+}
+
 /** Show the section named by the address bar on load, and again on Back and Forward. */
 export function useHashNavigation() {
   useEffect(() => {
     const showHash = () => {
       const id = hashId();
       // Back to the bare address leaves the entry a pending wait belongs to.
-      if (id) showSection(id, false);
-      else stopWaiting?.();
+      if (id) {
+        showSection(id, false);
+        return;
+      }
+      stopWaiting?.();
+      stopFollowing?.();
+      startAtTopOfPage();
     };
     // After popstate the browser runs its own fragment step, which drops focus
     // from a target it cannot focus; wait a frame so ours is the last word.

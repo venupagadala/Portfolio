@@ -1,0 +1,7 @@
+// Focus ring for the form: olive, because the site's wheat ring is only 2.48:1 on
+// the light card. Same shape as the global ring in index.scss.
+@mixin form-focus-ring {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
