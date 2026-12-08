@@ -8,15 +8,6 @@
 
 }
 
-.projects__fallback {
-  color: var(--ink-muted) !important;
-
-  a {
-    color: var(--olive) !important;
-    font-weight: 700;
-  }
-}
-
 .repo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -43,7 +34,7 @@
   box-shadow: 0 1px 0 var(--rule);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
-  &:not(&--skeleton):hover {
+  &:hover {
     transform: translateY(-2px);
     border-color: var(--sage);
     box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--ink) 35%, transparent);
@@ -98,61 +89,24 @@
     font-size: 0.93rem;
     line-height: 1.55;
     color: var(--ink-muted) !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-
-    &.is-empty {
-      font-style: italic;
-      opacity: 0.75;
-    }
   }
 
-  &__langs {
-    margin-top: auto;
-
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin: 10px 0 0;
-      padding: 0;
-      list-style: none;
-    }
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
 
     li {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      line-height: 1.4;
+      background: var(--paper);
+      border: 1px solid var(--rule);
       color: var(--ink);
-
-      span {
-        font-weight: 400;
-        color: var(--ink-muted);
-      }
-    }
-
-    i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-  }
-
-  &__bar {
-    display: flex;
-    height: 6px;
-    border-radius: 999px;
-    overflow: hidden;
-    gap: 2px;
-    background: var(--paper);
-
-    span {
-      display: block;
-      min-width: 3px;
     }
   }
 
@@ -160,30 +114,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 10px;
     padding-top: 14px;
     border-top: 1px solid var(--rule);
-  }
-
-  &__meta {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-
-    > span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    svg {
-      width: 14px;
-      height: 14px;
-    }
   }
 
   &__links {
@@ -214,50 +148,11 @@
       height: 13px;
     }
   }
-
-  // Skeleton while GitHub loads, same footprint as a real card (no layout shift).
-  &--skeleton {
-    animation: none;
-
-    .sk {
-      display: block;
-      border-radius: 6px;
-      background: linear-gradient(90deg, var(--paper) 25%, color-mix(in srgb, var(--sage) 16%, transparent) 50%, var(--paper) 75%);
-      background-size: 200% 100%;
-      animation: sk-shimmer 1.4s ease-in-out infinite;
-    }
-
-    .sk--title {
-      width: 60%;
-      height: 20px;
-    }
-    .sk--line {
-      width: 100%;
-      height: 12px;
-    }
-    .sk--line.short {
-      width: 70%;
-    }
-    .sk--bar {
-      margin-top: auto;
-      height: 6px;
-    }
-    .sk--foot {
-      width: 45%;
-      height: 14px;
-    }
-  }
 }
 
 @keyframes repo-in {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-
-@keyframes sk-shimmer {
-  to {
-    background-position: -200% 0;
   }
 }

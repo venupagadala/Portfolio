@@ -17,7 +17,6 @@ export const profile = {
   email: "venupagadala18@gmail.com",
   linkedin: "https://www.linkedin.com/in/venu-pagadala-77ab3a251/",
   github: "https://github.com/venupagadala",
-  githubUser: "venupagadala",
 };
 
 export const summary: string[] = [
@@ -421,5 +420,55 @@ export const awards = [
     title: "GitHub Copilot Certified Developer",
     date: "",
     detail: "AI-assisted code generation and pair programming.",
+  },
+];
+
+export type Project = {
+  name: string;
+  repo: string;
+  description: string;
+  stack: string[];
+  demo?: string;
+};
+
+// Curated and ordered by hand; add `demo` only for a live page, never a health check or API.
+export const projects: Project[] = [
+  {
+    name: "Venu AI SDLC",
+    repo: "venu-ai-sdlc",
+    description:
+      "Standards and agent roles that take a GitHub issue through build, review, QA and UX to a merged pull request.",
+    stack: ["TypeScript", "Node.js", "AI coding agents"],
+  },
+  {
+    name: "ApplyTrack",
+    repo: "applytrack",
+    description: "Go REST API and MCP server that lets an AI agent log every job application it sends.",
+    stack: ["Go", "PostgreSQL", "Docker", "MCP"],
+  },
+  {
+    name: "Talking Extrovert",
+    repo: "talking-extrovert",
+    description: "AI math tutor that talks a student through problems step by step.",
+    stack: ["TypeScript", "AI"],
+  },
+  {
+    name: "Movie Explorer",
+    repo: "my-movie-explorer",
+    description: "Movie and TV show browser with server-side rendering over the TMDB API.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "TMDB API"],
+    demo: "https://my-movie-explorer-puce.vercel.app",
+  },
+  {
+    name: "Patient Dashboard",
+    repo: "patient-dashboard",
+    description: "Healthcare dashboard for tracking a patient's diagnostic history and vital signs.",
+    stack: ["JavaScript", "HTML", "CSS"],
+  },
+  {
+    name: "JavaScript Polyfills",
+    repo: "polyfills",
+    description: "Interactive Next.js app with from-scratch implementations of core JavaScript functions.",
+    stack: ["Next.js", "JavaScript", "TypeScript"],
   },
 ];
