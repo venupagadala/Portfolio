@@ -12,4 +12,5 @@ jobs:
         with:
           node-version: lts/*
       - run: npm ci
-      - run: "CI=true npm test -- --watchAll=false && npm run build"
+      - run: npx playwright install --with-deps chromium
+      - run: "CI=true npm test -- --watchAll=false && npm run build && npm run e2e:run"

@@ -18,3 +18,5 @@ Do not edit `.vsdlc/standards/`; it is updated with `vsdlc sync`.
 ## About this project
 
 <!-- Describe the project, how to run it, and anything an agent must know that the code does not show. -->
+
+End-to-end tests (Playwright, Chromium) live in `e2e/` and run against the production build served under `/Portfolio/`. `npm run e2e` builds and runs them; `npm run e2e:run` runs them against an existing `build/`. They never reach the contact backend or api.github.com: `e2e/fixtures.ts` intercepts or refuses every outside request. Install the browser once with `npx playwright install chromium`.
