@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import {
   Main,
   Expertise,
@@ -8,13 +8,22 @@ import {
   Navigation,
   Footer,
 } from "./components";
+import LateSection from "./components/LateSection";
 import { MeadowEdge, Sprig } from "./components/Scenery";
 import { skipToMain, useHashNavigation } from "./sectionNavigation";
 import "./index.scss";
 
 // Below-the-fold sections that pull in extra dependencies load on demand.
-const Project = lazy(() => import("./components/Project"));
-const Contact = lazy(() => import("./components/Contact"));
+const loadProjects = () => import("./components/Project");
+const loadContact = () => import("./components/Contact");
+
+const inMeadow = (content: ReactNode) => (
+  <div className="meadow-band">
+    <MeadowEdge />
+    <div className="meadow">{content}</div>
+    <MeadowEdge flip />
+  </div>
+);
 
 type Mode = "light" | "dark";
 
@@ -66,16 +75,23 @@ function App() {
           <MeadowEdge flip />
         </div>
         <Education />
-        <Suspense fallback={<div className="section" aria-busy="true" />}>
-          <div className="meadow-band">
-            <MeadowEdge />
-            <div className="meadow">
-              <Project />
-            </div>
-            <MeadowEdge flip />
-          </div>
-          <Contact />
-        </Suspense>
+        <LateSection
+          id="projects"
+          kicker="Selected work"
+          title="Projects"
+          subject="Projects"
+          retryLabel="Try loading Projects again"
+          load={loadProjects}
+          frame={inMeadow}
+        />
+        <LateSection
+          id="contact"
+          kicker="Say hello"
+          title="Contact"
+          subject="The contact form"
+          retryLabel="Try loading the contact form again"
+          load={loadContact}
+        />
       </main>
       <Footer />
     </div>

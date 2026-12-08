@@ -5,6 +5,7 @@ import App from "./App";
 import { showSection } from "./sectionNavigation";
 
 const scrollIntoView = jest.fn();
+const scrollTo = jest.fn();
 let reducedMotion = false;
 // jsdom has no layout: every heading sits far below the top unless a test says otherwise.
 let headingTops: Record<string, number> = {};
@@ -16,6 +17,8 @@ beforeEach(() => {
   });
   window.history.replaceState(null, "", "/");
   scrollIntoView.mockClear();
+  scrollTo.mockClear();
+  window.scrollTo = scrollTo;
   reducedMotion = false;
   Element.prototype.scrollIntoView = scrollIntoView;
   window.matchMedia = ((query: string) => ({
@@ -100,6 +103,105 @@ describe("navigation links", () => {
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
     act(() => window.history.back());
     await waitFor(() => expect(window.location.hash).toBe(""));
+  });
+
+  test("Back to the bare address puts focus back at the start of the page", async () => {
+    render(<App />);
+    userEvent.click(navLink("Experience"));
+    userEvent.click(screen.getAllByRole("button", { name: /more details/i })[0]);
+    userEvent.click(navLink("Education"));
+    expect(document.getElementById("education-title")).toHaveFocus();
+    act(() => window.history.go(-2));
+    await waitFor(() => expect(window.location.hash).toBe(""));
+    await waitFor(() => expect(document.body).toHaveFocus());
+    expect(document.body).not.toHaveAttribute("tabindex");
+    userEvent.tab();
+    expect(screen.getByRole("link", { name: "Skip to content" })).toHaveFocus();
+  });
+});
+
+describe("scrolling by hand during a navigation scroll", () => {
+  const input: [string, () => void][] = [
+    ["wheel", () => fireEvent.wheel(window)],
+    ["touch", () => fireEvent.touchStart(window)],
+    ["a scroll key", () => fireEvent.keyDown(window, { key: "PageDown" })],
+    ["the scrollbar", () => fireEvent.mouseDown(document.documentElement)],
+  ];
+
+  test.each(input)("%s stops the smooth scroll where it is, once", (_, scrollByHand) => {
+    render(<App />);
+    userEvent.click(navLink("Education"));
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollByHand();
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledWith(window.scrollX, window.scrollY);
+    scrollByHand();
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(window.location.hash).toBe("#education");
+  });
+
+  test("keys that do not scroll leave the navigation scroll alone", () => {
+    render(<App />);
+    userEvent.click(navLink("Education"));
+    fireEvent.keyDown(window, { key: "Tab" });
+    fireEvent.mouseDown(screen.getByRole("main"));
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  test("a scroll that has finished is not interrupted by later hand scrolling", async () => {
+    render(<App />);
+    userEvent.click(navLink("Education"));
+    await act(async () => {
+      fireEvent(window, new Event("scrollend"));
+    });
+    fireEvent.wheel(window);
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  test("reduced motion jumps at once and does not wait for a scroll to end", async () => {
+    reducedMotion = true;
+    render(<App />);
+    userEvent.click(navLink("Education"));
+    await act(async () => undefined);
+    fireEvent.wheel(window);
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe("web fonts arriving after the scroll", () => {
+  let fontsLoaded: () => void;
+  beforeEach(() => {
+    const ready = new Promise<void>((resolve) => (fontsLoaded = resolve));
+    Object.defineProperty(document, "fonts", { value: { ready }, configurable: true });
+  });
+  afterEach(() => delete (document as { fonts?: unknown }).fonts);
+
+  test("bring the section back to the top once they have loaded", async () => {
+    window.history.replaceState(null, "", "/#experience");
+    render(<App />);
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    await act(async () => fontsLoaded());
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    expect(scrolledSection(1).id).toBe("experience");
+    expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "auto", block: "start" });
+  });
+
+  test("leave the page where the visitor scrolled it", async () => {
+    window.history.replaceState(null, "", "/#experience");
+    render(<App />);
+    fireEvent.wheel(window);
+    await act(async () => fontsLoaded());
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  test("do not pull the page back after Back to the bare address", async () => {
+    render(<App />);
+    userEvent.click(navLink("Experience"));
+    act(() => window.history.back());
+    await waitFor(() => expect(window.location.hash).toBe(""));
+    scrollIntoView.mockClear();
+    await act(async () => fontsLoaded());
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 });
 

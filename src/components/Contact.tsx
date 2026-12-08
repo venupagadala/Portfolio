@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./contact.scss";
+import "../assets/styles/Notice.scss";
 import { profile } from "../data/resume";
 import { Mailbox } from "./Scenery";
 import {
