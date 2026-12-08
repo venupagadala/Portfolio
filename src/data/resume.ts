@@ -10,7 +10,7 @@ export const profile = {
   fullName: "Venu Gopal Pagadala",
   title: "Senior AI Full Stack Engineer",
   tagline:
-    "I'm a full stack engineer with 5+ years of experience, currently working on HD Supply's e-commerce site. Most of my work is in React and Next.js, plus the Java Spring Boot, Go and Node.js services behind them, and lately bringing LLMs into the product: AI features in the UI and RAG-backed content recommendations. I've worked on the homepage, search, product pages and order flows, and I spend a fair amount of time on performance, caching and production support. Before HD Supply I built customer-facing apps at AT&T and partner portals at Essilor. I'm currently looking for my next role as a senior AI full stack or frontend engineer, so if you're hiring, I'd be glad to talk.",
+    "I'm an AI full stack engineer with 5+ years in React, Next.js and the Java, Go and Node.js services behind them, now building LLM features and RAG-backed recommendations. I'm open to new senior AI full stack or frontend roles.",
   currentRole: "Senior Full Stack Engineer",
   currentCompany: "HD Supply / Home Depot",
   yearsExperience: "5+",
