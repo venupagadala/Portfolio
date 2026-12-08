@@ -135,8 +135,8 @@
   transition: background-color 0.15s ease, opacity 0.15s ease;
 
   &:hover:not(:disabled) {
-    background: var(--sage);
-    border-color: var(--sage);
+    background: var(--olive-hover);
+    border-color: var(--olive-hover);
   }
 
   &:disabled {
