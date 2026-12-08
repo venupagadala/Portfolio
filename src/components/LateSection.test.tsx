@@ -106,9 +106,11 @@ describe("a late section", () => {
     await screen.findByRole("region", { name: "Projects" });
     for (let attempt = 1; attempt <= 3; attempt++) {
       userEvent.click(retryButton());
-      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Trying again…"));
+      await waitFor(() => expect(retryButton()).toHaveTextContent("Trying again…"));
+      const before = screen.getByRole("status");
       rejections[attempt - 1](new Error("offline"));
-      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/still didn't load/));
+      await waitFor(() => expect(screen.getByRole("status")).not.toBe(before));
+      expect(screen.getByRole("status")).toHaveTextContent(/still didn't load/);
     }
     expect(load).toHaveBeenCalledTimes(4);
   });
@@ -123,7 +125,9 @@ describe("a late section", () => {
     await screen.findByRole("region", { name: "Projects" });
     userEvent.click(retryButton());
     await waitFor(() => expect(retryButton()).toHaveTextContent("Trying again…"));
-    expect(screen.getByRole("status")).toHaveTextContent("Trying again…");
+    expect(screen.getByRole("status")).toHaveTextContent("Projects didn't load.");
+    expect(screen.getByRole("status")).not.toHaveTextContent("Trying again");
+    expect(screen.getByRole("link", { name: profile.email })).toBeInTheDocument();
     userEvent.click(retryButton());
     expect(load).toHaveBeenCalledTimes(2);
     finish({ default: Loaded });

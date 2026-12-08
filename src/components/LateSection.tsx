@@ -64,17 +64,13 @@ function LateSection({ id, kicker, title, subject, retryLabel, load, frame = (co
             <h2 id={`${id}-title`}>{title}</h2>
           </header>
           <div className="notice notice--failure">
-            <p role="status">
-              {retrying ? (
-                "Trying again…"
-              ) : (
-                <>
-                  {failures > 1
-                    ? `${subject} still didn't load. Try again in a moment, or email me at `
-                    : `${subject} didn't load. Check your connection and try again, or email me at `}
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-                </>
-              )}
+            {/* Keyed on the failure count: each failed attempt mounts a fresh live region, so it is
+                announced again. The message stays in place while a retry runs. */}
+            <p role="status" key={failures}>
+              {failures > 1
+                ? `${subject} still didn't load. Try again in a moment, or email me at `
+                : `${subject} didn't load. Check your connection and try again, or email me at `}
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>.
             </p>
             <button
               type="button"
