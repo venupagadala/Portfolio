@@ -42,7 +42,7 @@
   }
 
   &__summary {
-    max-width: none;
+    max-width: 60ch;
     margin: 0 0 30px;
     font-size: clamp(1.05rem, 1.5vw, 1.15rem);
     line-height: 1.75;
