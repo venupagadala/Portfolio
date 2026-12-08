@@ -5,7 +5,8 @@
   "remotes": {
     "origin": "https://github.com/venupagadala/Portfolio.git"
   },
-  "verify": "CI=true npm test -- --watchAll=false && npm run build",
+  "verify": "CI=true npm test -- --watchAll=false && npm run build && npm run e2e:run",
+  "e2e": "npm run e2e:run",
   "autonomy": "L2",
   "attribution": true,
   "require": [
